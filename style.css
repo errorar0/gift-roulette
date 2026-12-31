@@ -10,7 +10,7 @@ header{height:34%;padding-top:max(24px,env(safe-area-inset-top));display:grid;al
 .over,small{font:500 clamp(9px,1.35dvh,13px) Arial,sans-serif;letter-spacing:.32em;color:#efd09d}
 .over:before,.over:after{content:"";display:inline-block;width:min(10vw,76px);height:1px;background:linear-gradient(90deg,transparent,#e9bd7d);vertical-align:middle;margin:0 14px}
 .over:after{transform:scaleX(-1)}
-h1{font:400 min(13.6vw,9.3dvh)/1.16 "Avenir Next","Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;margin:.24em 0 .18em}
+h1{font:400 min(14.4vw,10dvh)/1.08 "Times New Roman",serif;letter-spacing:-.018em;font-kerning:normal;margin:.22em 0 .17em}
 h1 span{color:#ffe0ac}
 p{margin:0;color:#f5e3cd;font:normal clamp(15px,2.1dvh,21px)/1.5 Arial,sans-serif;letter-spacing:.025em}
 section{position:relative;width:100%;flex:1}
