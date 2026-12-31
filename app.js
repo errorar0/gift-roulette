@@ -8,7 +8,8 @@ const gifts=[
 ]
 const $=id=>document.getElementById(id)
 const emblem=i=>`<path d="${gifts[i][4]}" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`
-const key='roulette.v1', panel=$('panel'), spin=$('spin')
+const testing=new URLSearchParams(location.search).has('test')
+const key=testing?'roulette.practice':'roulette.v1', panel=$('panel'), spin=$('spin')
 let state={draws:[],claimed:false}, persistent=true
 try{state=JSON.parse(localStorage.getItem(key))||state}catch{persistent=false}
 let busy=false, muted=false, audio, angle=0
@@ -30,7 +31,12 @@ function result(){
  show(`<div class="over">${done?'GIFT CLAIMED':'YOUR GIFT'}</div>
  <svg class="emblem" viewBox="-50 -45 100 90">${emblem(i)}</svg>
  <h2 id="heading">${gifts[i][2]}</h2><p>${gifts[i][3]}</p>
- ${done?'<h2><i>Enjoy your gift!</i></h2>✦':`<button class="primary" id="claim">CLAIM MY GIFT</button><button class="secondary" id="again" ${state.draws.length===6?'disabled':''}>SPIN AGAIN</button><small>${6-state.draws.length} SPIN${state.draws.length===5?"":"S"} LEFT</small>`}<button class="secondary" id="past">SPIN HISTORY</button>`)
+ ${done?'<h2><i>Enjoy your gift!</i></h2>✦':`<button class="primary" id="claim">CLAIM MY GIFT</button><button class="secondary" id="again" ${state.draws.length===6?'disabled':''}>SPIN AGAIN</button>`}
+ <div class="summary">
+ <span>${done?'Gift claimed':`${6-state.draws.length} spin${state.draws.length===5?'':'s'} left`}</span>
+ <button id="past">Spin history</button>
+ </div>`)
+ addReset()
  $('past').onclick=showHistory
  if(!done){
  $('claim').onclick=()=>{state.claimed=true;save();update();result()}
@@ -45,8 +51,25 @@ function result(){
 }
 panel.oncancel=e=>{if(state.draws.length){e.preventDefault();if($('close'))result()}}
 $('historyBtn').onclick=showHistory
+function addReset(){
+ if(!testing)return
+ const reset=document.createElement('button')
+ reset.className='practice'
+ reset.textContent='Reset test'
+ reset.onclick=()=>{
+  state={draws:[],claimed:false}
+  save()
+  angle=0
+  paint(angle)
+  update()
+  panel.close()
+ }
+ $('body').append(reset)
+}
+if(testing)document.querySelector('header .over').textContent='TEST MODE'
 function showHistory(){
  show('<h2 id="heading">Spin History</h2>'+(state.draws.map((i,n)=>`<p>${n+1}. ${gifts[i][2]}</p>`).join('')||'<p>No spins yet.</p>')+'<button class="secondary" id="close">CLOSE</button>')
+ addReset()
  $('close').onclick=()=>state.draws.length?result():panel.close()
 }
 $('sound').onclick=()=>{

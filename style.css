@@ -38,3 +38,17 @@ dialog .primary{margin:24px auto 12px;width:90%;height:55px}
 .emblem{width:76px;color:#ffdf9f;margin:24px auto 0;filter:drop-shadow(0 0 15px #ffc96799)}
 .spark{position:absolute;background:#ffdd91;box-shadow:0 0 6px #ffbd51;width:3px;height:5px;pointer-events:none;animation:float 3s ease-out both}
 @keyframes float{from{transform:translateY(50px) rotate(0);opacity:0}25%{opacity:1}to{transform:translateY(-180px) rotate(280deg);opacity:0}}
+dialog{padding:30px 18px 15px}
+dialog .primary{font-size:15px;letter-spacing:.13em;margin:19px auto 15px}
+#again{width:90%;border:1px solid #d5ae78;border-radius:12px;min-height:49px;color:#ffe9bf;background:#ffdea00a;font:600 15px Arial;letter-spacing:.12em}
+.summary{display:flex;align-items:center;justify-content:space-between;width:90%;margin:19px auto 0;border-top:1px solid #dcbb8c55;color:#ebd7bc;font:15px Arial;padding-top:5px}
+#past,.practice{font:500 16px Arial;color:#ffdfa8;min-height:44px;text-decoration:underline;text-underline-offset:4px;padding:0 2px}
+.practice{font-size:14px;color:#ebd7bc}
+@media(max-height:740px){
+ dialog{padding-top:22px;padding-bottom:10px}
+ .emblem{width:53px;margin-top:12px}
+ dialog h2{margin:10px 0;font-size:30px}
+ dialog p{margin:8px auto}
+ .summary{margin-top:12px}
+ dialog .primary{height:48px;margin-top:14px}
+}
