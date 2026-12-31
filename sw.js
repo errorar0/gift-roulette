@@ -1,4 +1,4 @@
-const version='gift-roulette-v3'
+const version='gift-roulette-v4'
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','app.js?v=3','style.css?v=3','grain.png','192.png','512.png','app.webmanifest'])).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{
