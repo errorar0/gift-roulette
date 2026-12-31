@@ -7,7 +7,7 @@ button{color:inherit;cursor:pointer;background:none;border:0;touch-action:manipu
 .round{position:absolute;top:max(20px,env(safe-area-inset-top));left:5%;border:1px solid #efd29a70;border-radius:50%;width:41px;height:41px;background:#21161142;z-index:2}
 #sound{left:auto;right:5%}
 .round svg{width:20px;fill:none;stroke:#f2d5a5;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
-header{height:34%;padding-top:max(24px,env(safe-area-inset-top));display:grid;align-content:center;text-shadow:0 3px 12px #29160580}
+header{height:34%;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:clamp(36px,8dvh,80px);display:grid;align-content:center;text-shadow:0 3px 12px #29160580}
 .over,small{font:500 clamp(9px,1.35dvh,13px) Arial,sans-serif;letter-spacing:.32em;color:#efd09d}
 .over:before,.over:after{content:"";display:inline-block;width:min(10vw,76px);height:1px;background:linear-gradient(90deg,transparent,#e9bd7d);vertical-align:middle;margin:0 14px}
 .over:after{transform:scaleX(-1)}
@@ -52,3 +52,4 @@ dialog .primary{font-size:15px;letter-spacing:.13em;margin:19px auto 15px}
  .summary{margin-top:12px}
  dialog .primary{height:48px;margin-top:14px}
 }
+@media(max-width:390px) and (max-height:740px){header .over:before,header .over:after{width:5vw;margin:0 6px}}
