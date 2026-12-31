@@ -31,7 +31,7 @@ function result(){
  show(`<div class="over">${done?'GIFT CLAIMED':'YOUR GIFT'}</div>
  <svg class="emblem" viewBox="-50 -45 100 90">${emblem(i)}</svg>
  <h2 id="heading">${gifts[i][2]}</h2><p>${gifts[i][3]}</p>
- ${done?'<h2>Enjoy your gift!</h2>':`<button class="primary" id="claim">CLAIM MY GIFT</button><button class="secondary" id="again" ${state.draws.length===6?'disabled':''}>SPIN AGAIN</button>`}
+ ${done?'<h2><i>Enjoy your gift!</i></h2>✦':`<button class="primary" id="claim">CLAIM MY GIFT</button><button class="secondary" id="again" ${state.draws.length===6?'disabled':''}>SPIN AGAIN</button>`}
  <div class="summary">
  <span>${done?'Gift claimed':`${6-state.draws.length} spin${state.draws.length===5?'':'s'} left`}</span>
  <button id="past">Spin history</button>
