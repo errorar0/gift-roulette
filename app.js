@@ -8,22 +8,16 @@ const gifts=[
 ]
 const $=id=>document.getElementById(id)
 const emblem=i=>`<path d="${gifts[i][4]}" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`
-$('face').insertAdjacentHTML('beforeend',gifts.map(([a,b],i)=>`
-<g transform="rotate(${i*60})" color="${i%2?'#432616':'#ffe1a9'}">
-<path d="M0 0L-225 -389.711A450 450 0 0 1 225 -389.711Z" fill="url(#${i%2?'cream':'dark'})" stroke="#cd9a5d" stroke-width="4"/>
-<g transform="translate(0 -340)">${emblem(i)}</g>
-<text fill="currentColor" text-anchor="middle" font-family="Times New Roman,serif" font-size="48" y="-250">${a}<tspan x="0" dy="49" font-size="39">${b}</tspan></text>
-<path fill="currentColor" d="M0-173L6-164L0-155L-6-164Z"/>
-${Array.from({length:30},(_,j)=>`<path transform="rotate(${j*2})" d="M0-490v${j%5?12:23}" stroke="#dbb47c" stroke-width="${j%5?2:4}"/>`).join('')}
-<circle transform="rotate(30)" cy="-477" r="13" fill="url(#stud)" stroke="#120805" stroke-width="3"/></g>`).join(''))
 const key='roulette.v1', panel=$('panel'), spin=$('spin')
-let state=JSON.parse(localStorage.getItem(key))||{draws:[],claimed:false}
+let state={draws:[],claimed:false}, persistent=true
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{persistent=false}
 let busy=false, muted=false, audio, angle=0
-function save(){localStorage.setItem(key,JSON.stringify(state))}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{persistent=false}}
 function paint(a){$('rotor').style.transform='rotate('+a+'deg)'}
 function update(){
  const left=6-state.draws.length
  $('count').textContent=state.claimed?'GIFT CLAIMED':left+' SPIN'+(left===1?'':'S')+' LEFT'
+ if(!persistent) $("count").textContent+=" · SESSION ONLY"
  spin.disabled=busy||!left||state.claimed
  $('historyBtn').disabled=busy
 }
@@ -100,6 +94,7 @@ function play(){
 }
 spin.onclick=play
 update()
+$('fallback').remove()
 if(state.draws.length){angle=(360-state.draws.at(-1)*60)%360;paint(angle);result()}
 addEventListener('storage',e=>{if(e.key===key)location.reload()})
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js')
