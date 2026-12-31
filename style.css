@@ -24,11 +24,12 @@ section{position:relative;width:100%;flex:1}
 .hub{inset:41%;background:inherit;box-shadow:0 6px 12px #100703bd,0 0 0 2px #522d16,0 0 0 4px #eac38a,inset 0 0 4px #fff}
 .hub b{inset:14%;display:grid;place-items:center;background:radial-gradient(at 35% 12%,#664738,#20100a 70%);box-shadow:0 0 0 2px #52280f,inset 0 0 7px black;color:#ffe1a3;font:normal min(8vw,5dvh) serif;text-shadow:0 1px 5px black}
 #pin{position:absolute;width:9%;left:45.5%;top:-5%;filter:drop-shadow(0 5px 4px #170801bd);transform-origin:50% 27%;overflow:visible}
-footer{position:relative;width:100%;padding:clamp(14px,2.7dvh,32px) 0 max(16px,env(safe-area-inset-bottom),2.6dvh);background:linear-gradient(106deg,#1d110e,#432a1f 48%,#20130f);box-shadow:0 -10px 24px #1508028f,inset 0 1px #ffda98,inset 0 4px #57351f,inset 0 5px #c28d55}
+footer{position:relative;width:100%;padding:clamp(14px,1.9dvh,20px) 0 max(11px,env(safe-area-inset-bottom),1.6dvh);background:linear-gradient(106deg,#1d110e,#432a1f 48%,#20130f);box-shadow:0 -10px 24px #1508028f,inset 0 1px #ffda98,inset 0 4px #57351f,inset 0 5px #c28d55}
 .primary{width:min(82%,430px);height:clamp(48px,7.6dvh,74px);border:1px solid #fff1ba;border-radius:13px;background:linear-gradient(161deg,#aa7140,#ffe9b7 24%,#ca965a 52%,#ffe4a8 80%,#a36b38);box-shadow:inset 0 2px 2px #fff6cf,inset 0 -3px 3px #88532e,0 0 0 3px #311b10,0 0 0 4px #b28452,0 7px 12px #120702;color:#331e12;text-shadow:0 1px #ffefc3;font:600 clamp(13px,1.9dvh,18px) Arial;letter-spacing:.19em}
 button:active{transform:translateY(2px)}
 button:disabled{opacity:.6;cursor:default}
-small{display:block;margin-top:2.4dvh;letter-spacing:.22em}
+#spin{width:min(74%,376px);height:clamp(48px,6.3dvh,60px);font-size:clamp(13px,min(4.5vw,1.9dvh),18px)}
+small{display:block;margin-top:clamp(12px,1.6dvh,16px);letter-spacing:.22em}
 @media(max-aspect-ratio: 3/5){header{height:38%}#disc{width:min(151vw,82dvh)}}
 @media(min-aspect-ratio:3/5){header{height:32%}#disc{width:88dvh}}
 dialog{background:radial-gradient(ellipse at top,#704a32,#25150f 75%);border:1px solid #dfb97f;color:inherit;width:min(90%,420px);padding:40px 22px 26px;border-radius:20px;box-shadow:0 20px 70px #100703,inset 0 0 0 5px #301c12,inset 0 0 0 6px #b58b55;overflow-x:hidden}
