@@ -1,5 +1,5 @@
-const version='gift-roulette-v8'
-self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','app.js?v=7','style.css?v=8','grain.png','192.png','512.png','app.webmanifest'])).then(()=>self.skipWaiting()))
+const version='gift-roulette-v9'
+self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','app.js?v=7','style.css?v=9','grain.png','192.png','512.png','app.webmanifest'])).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{
  if(e.request.method!=='GET')return

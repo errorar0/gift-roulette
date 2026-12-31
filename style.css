@@ -11,7 +11,8 @@ header{height:34%;padding-top:max(24px,env(safe-area-inset-top));display:grid;al
 .over:before,.over:after{content:"";display:inline-block;width:min(10vw,76px);height:1px;background:linear-gradient(90deg,transparent,#e9bd7d);vertical-align:middle;margin:0 14px}
 .over:after{transform:scaleX(-1)}
 h1{font:400 min(14.4vw,10dvh)/1.08 "Times New Roman",serif;letter-spacing:-.018em;font-kerning:normal;margin:.22em 0 .17em}
-h1 span{color:#ffe0ac}
+h1{color:#190e09;text-shadow:0 1px 1px #ffdfb575;position:relative;isolation:isolate}
+h1:before{content:"";position:absolute;inset:-145% -60%;background:radial-gradient(ellipse,#ffd8a95c 0%,#ffdaad47 32%,transparent 72%);z-index:-1;pointer-events:none}
 p{margin:0;color:#f5e3cd;font:normal clamp(15px,2.1dvh,21px)/1.5 Arial,sans-serif;letter-spacing:.025em}
 section{position:relative;width:100%;flex:1}
 #disc{position:absolute;width:min(145vw,94dvh);aspect-ratio:1;left:50%;transform:translateX(-50%);border-radius:50%;background:conic-gradient(#fff5d6,#825022 6%,#ffeaaf 12%,#a97343 17%,#432414 23%,#efbe77 40%,#834920 55%,#fff5cd 71%,#703e1e 79%,#f1bd76 86%,#fff8dd 90%,#bb844c 96%,#fff5d6);box-shadow:0 0 0 2px #402313,0 0 0 3px #d7ab72,0 12px 45px 10px #180800b0,inset 0 2px 3px #fffada,inset 0 -3px 5px #261004}
